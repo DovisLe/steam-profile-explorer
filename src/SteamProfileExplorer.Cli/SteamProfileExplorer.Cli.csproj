@@ -8,4 +8,8 @@
     <UserSecretsId>48d368c5-6ab4-45d3-ba4d-04ba34ef2d54</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.14" />
+  </ItemGroup>
+
 </Project>
