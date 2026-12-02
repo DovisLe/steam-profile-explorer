@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
+using System.Text.Json;
+using SteamProfileExplorer.Cli;
 
 // Build a configuration that reads from user secrets (stored outside the repo).
 IConfiguration config = new ConfigurationBuilder()
@@ -34,5 +36,22 @@ string url = $"ISteamUser/GetPlayerSummaries/v2/?key={apiKey}&steamids={steamdid
 
 Console.WriteLine("Calling steam... ");
 string jason = await http.GetStringAsync(url);
-Console.WriteLine($"Response: {jason}");
 
+
+//-----------------------------------
+//Printing steam user data to console
+var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+PlayerSummariesResponse? data = JsonSerializer.Deserialize<PlayerSummariesResponse>(jason, options);
+
+
+PlayerSummary? player = data?.Response.Players.FirstOrDefault();
+
+if(player is null)
+{
+    Console.WriteLine("No player found for that SteamID. ");
+    return;
+}
+
+Console.WriteLine($"Name : {player.PersonaName}");
+Console.WriteLine($"Avatar : {player.AvatarFull}");
+Console.WriteLine($"Profile : {player.ProfileUrl}");
